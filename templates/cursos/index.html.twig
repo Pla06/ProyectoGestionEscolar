@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Cursos index{% endblock %}
+
+{% block body %}
+    <h1>Cursos index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>NombreCurso</th>
+                <th>Descripcion</th>
+                <th>AnyoAcademico</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for curso in cursos %}
+            <tr>
+                <td>{{ curso.id }}</td>
+                <td>{{ curso.nombreCurso }}</td>
+                <td>{{ curso.descripcion }}</td>
+                <td>{{ curso.anyoAcademico ? curso.anyoAcademico|date('Y-m-d H:i:s') : '' }}</td>
+                <td>
+                    <a href="{{ path('app_cursos_show', {'id': curso.id}) }}">show</a>
+                    <a href="{{ path('app_cursos_edit', {'id': curso.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_cursos_new') }}">Create new</a>
+{% endblock %}

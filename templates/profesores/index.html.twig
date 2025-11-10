@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Profesores index{% endblock %}
+
+{% block body %}
+    <h1>Profesores index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Apellidos</th>
+                <th>Correo</th>
+                <th>Especialidad</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for profesore in profesores %}
+            <tr>
+                <td>{{ profesore.id }}</td>
+                <td>{{ profesore.nombre }}</td>
+                <td>{{ profesore.apellidos }}</td>
+                <td>{{ profesore.correo }}</td>
+                <td>{{ profesore.especialidad }}</td>
+                <td>
+                    <a href="{{ path('app_profesores_show', {'id': profesore.id}) }}">show</a>
+                    <a href="{{ path('app_profesores_edit', {'id': profesore.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_profesores_new') }}">Create new</a>
+{% endblock %}

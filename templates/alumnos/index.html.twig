@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Alumnos index{% endblock %}
+
+{% block body %}
+    <h1>Alumnos index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Apellidos</th>
+                <th>Correo</th>
+                <th>FechaNacimiento</th>
+                <th>Estado</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for alumno in alumnos %}
+            <tr>
+                <td>{{ alumno.id }}</td>
+                <td>{{ alumno.nombre }}</td>
+                <td>{{ alumno.apellidos }}</td>
+                <td>{{ alumno.correo }}</td>
+                <td>{{ alumno.fechaNacimiento ? alumno.fechaNacimiento|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ alumno.estado ? 'Yes' : 'No' }}</td>
+                <td>
+                    <a href="{{ path('app_alumnos_show', {'id': alumno.id}) }}">show</a>
+                    <a href="{{ path('app_alumnos_edit', {'id': alumno.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="7">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_alumnos_new') }}">Create new</a>
+{% endblock %}

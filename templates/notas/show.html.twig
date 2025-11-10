@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Notas{% endblock %}
+
+{% block body %}
+    <h1>Notas</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ nota.id }}</td>
+            </tr>
+            <tr>
+                <th>Nota</th>
+                <td>{{ nota.nota }}</td>
+            </tr>
+            <tr>
+                <th>FechaEvaluacion</th>
+                <td>{{ nota.fechaEvaluacion ? nota.fechaEvaluacion|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>PeriodoAcademico</th>
+                <td>{{ nota.periodoAcademico ? nota.periodoAcademico|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_notas_index') }}">back to list</a>
+
+    <a href="{{ path('app_notas_edit', {'id': nota.id}) }}">edit</a>
+
+    {{ include('notas/_delete_form.html.twig') }}
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Asignaturas{% endblock %}
+
+{% block body %}
+    <h1>Asignaturas</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ asignatura.id }}</td>
+            </tr>
+            <tr>
+                <th>NombreAsignatura</th>
+                <td>{{ asignatura.nombreAsignatura }}</td>
+            </tr>
+            <tr>
+                <th>Descripcion</th>
+                <td>{{ asignatura.descripcion }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_asignaturas_index') }}">back to list</a>
+
+    <a href="{{ path('app_asignaturas_edit', {'id': asignatura.id}) }}">edit</a>
+
+    {{ include('asignaturas/_delete_form.html.twig') }}
+{% endblock %}
